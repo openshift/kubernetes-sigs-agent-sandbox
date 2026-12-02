@@ -412,7 +412,7 @@ spec:
                 - --proxy-timeout=180s
                 - --upstream-max-retries=3
                 - --cache-enabled=true
-                image: registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:ac155b65f2cf8b637d4776ad618460b7d89f147323531dbc4a22d9d5bfbd7dd1
+                image: registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:686b76bf87e29d0bdb94cc640cfc4139a8921e6a93766e5dc6322c3f14729432
                 imagePullPolicy: IfNotPresent
                 livenessProbe:
                   failureThreshold: 3
