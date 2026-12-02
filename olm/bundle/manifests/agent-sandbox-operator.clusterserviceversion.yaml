@@ -95,7 +95,7 @@ metadata:
   labels:
     operatorframework.io/arch.amd64: supported
     operatorframework.io/os.linux: supported
-  name: agent-sandbox-operator.v1.0.9
+  name: agent-sandbox-operator.v1.0.0
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -530,4 +530,4 @@ spec:
   provider:
     name: Red Hat
     url: https://github.com/openshift/kubernetes-sigs-agent-sandbox/
-  version: 1.0.9
+  version: 1.0.0
