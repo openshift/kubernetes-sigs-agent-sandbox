@@ -24,8 +24,8 @@
     "package": "agent-sandbox-operator",
     "entries": [
         {
-            "name": "agent-sandbox-operator.v1.0.9",
-            "skipRange": "<1.0.9"
+            "name": "agent-sandbox-operator.v1.0.0",
+            "skipRange": "<1.0.0"
         }
     ]
 }
@@ -195,9 +195,9 @@
 }
 {
     "schema": "olm.bundle",
-    "name": "agent-sandbox-operator.v1.0.9",
+    "name": "agent-sandbox-operator.v1.0.0",
     "package": "agent-sandbox-operator",
-    "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:47b7a7a29f511d6c5501f4dcff159dde8860b6e337bdfed78ab8069ab549a745",
+    "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:a8af4f854b5c60da1cfb5bbe8191e7b818be324928e304a2aa086bed1feafebd",
     "properties": [
         {
             "type": "olm.gvk",
@@ -235,7 +235,7 @@
             "type": "olm.package",
             "value": {
                 "packageName": "agent-sandbox-operator",
-                "version": "1.0.9"
+                "version": "1.0.0"
             }
         },
         {
@@ -245,7 +245,7 @@
                     "alm-examples": "[\n  {\n    \"apiVersion\": \"agents.x-k8s.io/v1beta1\",\n    \"kind\": \"Sandbox\",\n    \"metadata\": {\n      \"name\": \"hello-world\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"podTemplate\": {\n        \"spec\": {\n          \"containers\": [\n            {\n              \"image\": \"busybox:1.37.0\",\n              \"name\": \"my-container\"\n            }\n          ],\n          \"restartPolicy\": \"Never\"\n        }\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxClaim\",\n    \"metadata\": {\n      \"name\": \"example-claim\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"warmPoolRef\": {\n        \"name\": \"example-warmpool\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxTemplate\",\n    \"metadata\": {\n      \"name\": \"example-template\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"podTemplate\": {\n        \"spec\": {\n          \"containers\": [\n            {\n              \"image\": \"busybox:1.37.0\",\n              \"name\": \"my-container\"\n            }\n          ],\n          \"restartPolicy\": \"Never\"\n        }\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxWarmPool\",\n    \"metadata\": {\n      \"name\": \"example-warmpool\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"replicas\": 1,\n      \"sandboxTemplateRef\": {\n        \"name\": \"example-template\"\n      }\n    }\n  }\n]",
                     "capabilities": "Basic Install",
                     "categories": "AI/Machine Learning",
-                    "containerImage": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:c08c0d4d9a094adf1d7681798fda3ef96bd37b230fc2aae47ea3a24d9b06102e",
+                    "containerImage": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:fb7bd7375146ee8f94e5b3137c0bab0f5e259d835b1c7528d613e253e5974b29",
                     "createdAt": "2026-11-02T12:30:38Z",
                     "features.operators.openshift.io/disconnected": "true",
                     "features.operators.openshift.io/fips-compliant": "false",
@@ -294,7 +294,7 @@
                         }
                     ]
                 },
-                "description": "## About\n\nAgent Sandbox provides a `Sandbox` Custom Resource Definition (CRD) and controller\nfor Kubernetes, developed under [SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps).\nIt offers a declarative, standardized API for managing isolated, stateful, singleton\nworkloads, ideal for use cases like AI agent runtimes.\n\nFor more information, visit the [project website](https://agent-sandbox.sigs.k8s.io/)\nand the [documentation](https://agent-sandbox.sigs.k8s.io/docs/).\n\n## Features and Capabilities\n\n**Core: Sandbox CRD**\n* **Stable Identity:** Each Sandbox has a stable hostname and network identity.\n* **Persistent Storage:** Sandboxes can be configured with persistent storage that survives restarts.\n* **Lifecycle Management:** The controller manages pod lifecycle, including creation, scheduled deletion, pausing and resuming.\n\n**Extensions:**\n* **SandboxTemplate:** Define reusable templates for creating Sandboxes.\n* **SandboxClaim:** Request Sandboxes from a SandboxWarmPool, abstracting away configuration details.\n* **SandboxWarmPool:** Manage a pool of pre-warmed Sandboxes for fast allocation.\n\n## Prerequisites\n\n* A Kubernetes cluster (v1.26+)\n* `kubectl` configured with cluster access\n* Cluster-admin privileges (the operator installs cluster-scoped CRDs)\n\n## Configuration\n\nBecause the OLM ClusterServiceVersion owns the controller Deployment,\nediting its args directly is impractical. Instead, create an\n`agent-sandbox-config` ConfigMap in the controller namespace to override\ntunable flags (concurrency, API QPS/burst, etc.) without\ntouching the CSV. See\n[docs/configuration.md](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/configuration.md)\nfor the full list of tunable keys and precedence rules.\n",
+                "description": "## About\n\nAgent Sandbox provides a `Sandbox` Custom Resource Definition (CRD) and controller\nfor Kubernetes, developed under [SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps).\nIt offers a declarative, standardized API for managing isolated, stateful, singleton\nworkloads, ideal for use cases like AI agent runtimes.\n\nFor more information, visit the [project website](https://agent-sandbox.sigs.k8s.io/)\nand the [documentation](https://agent-sandbox.sigs.k8s.io/docs/).\n\n## Features and Capabilities\n\n**Core: Sandbox CRD**\n* **Stable Identity:** Each Sandbox has a stable hostname and network identity.\n* **Persistent Storage:** Sandboxes can be configured with persistent storage that survives restarts.\n* **Lifecycle Management:** The controller manages pod lifecycle, including creation, scheduled deletion, pausing and resuming.\n\n**Extensions:**\n* **SandboxTemplate:** Define reusable templates for creating Sandboxes.\n* **SandboxClaim:** Request Sandboxes from a SandboxWarmPool, abstracting away configuration details.\n* **SandboxWarmPool:** Manage a pool of pre-warmed Sandboxes for fast allocation.\n\n## Configuration\n\nBecause the OLM ClusterServiceVersion owns the controller Deployment,\nediting its args directly is impractical. Instead, create an\n`agent-sandbox-config` ConfigMap in the controller namespace to override\ntunable flags (concurrency, API QPS/burst, etc.) without\ntouching the CSV. See\n[docs/configuration.md](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/configuration.md)\nfor the full list of tunable keys and precedence rules.\n",
                 "displayName": "Red Hat build of Agent Sandbox",
                 "installModes": [
                     {
@@ -346,15 +346,15 @@
     "relatedImages": [
         {
             "name": "",
-            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:47b7a7a29f511d6c5501f4dcff159dde8860b6e337bdfed78ab8069ab549a745"
+            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:a8af4f854b5c60da1cfb5bbe8191e7b818be324928e304a2aa086bed1feafebd"
         },
         {
             "name": "",
-            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:c08c0d4d9a094adf1d7681798fda3ef96bd37b230fc2aae47ea3a24d9b06102e"
+            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:fb7bd7375146ee8f94e5b3137c0bab0f5e259d835b1c7528d613e253e5974b29"
         },
         {
             "name": "",
-            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:a9e9a0982acc37630ec30de4370ec51db5b32a99fc0d90e9726f96e1665576c5"
+            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:7cda579ee673471abc8c2719783a7f2497a006172b77f6ecf74b44cf9788ad71"
         }
     ]
 }
