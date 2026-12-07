@@ -7,8 +7,8 @@ entries:
     name: agent-sandbox-operator
     schema: olm.package
   - entries:
-      - name: agent-sandbox-operator.v1.0.9
-        skipRange: <1.0.9
+      - name: agent-sandbox-operator.v1.0.0
+        skipRange: <1.0.0
     name: stable
     package: agent-sandbox-operator
     schema: olm.channel
