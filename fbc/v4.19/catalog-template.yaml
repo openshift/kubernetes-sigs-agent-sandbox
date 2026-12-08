@@ -13,14 +13,14 @@ entries:
     package: agent-sandbox-operator
     schema: olm.channel
   - entries:
-      - name: agent-sandbox-operator.v1.0.9
-        skipRange: <1.0.9
+      - name: agent-sandbox-operator.v1.0.0
+        skipRange: <1.0.0
     name: stable
     package: agent-sandbox-operator
     schema: olm.channel
   - image: registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:01f8fbf2cda6e5cbac5c53f9037a8142a1139000f947627404d4c95ee2a2fe2d
     schema: olm.bundle
-  - image: registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:47b7a7a29f511d6c5501f4dcff159dde8860b6e337bdfed78ab8069ab549a745
+  - image: registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:e7a8b208204001e28025ffe9caab3001075635a4a51e63ab9a016523a6b39e97
     schema: olm.bundle
   - schema: olm.deprecations
     package: agent-sandbox-operator
