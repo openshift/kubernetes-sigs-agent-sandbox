@@ -225,9 +225,9 @@ type Config struct {
 	Kubeconfig string
 
 	// AuthzMode selects how every inbound request is authorized.
-	// Defaults to allow-all (Python compatibility); set to tokenreview
-	// to enforce Bearer-token authentication via the K8s TokenReview
-	// API.
+	// Defaults to tokenreview, which authenticates each request via the
+	// K8s TokenReview API. Set to allow-all to disable authentication
+	// (not recommended for production).
 	AuthzMode AuthzMode
 	// AuthzTokenReviewTTL bounds how long a TokenReview decision is
 	// cached. Shorter values catch revocations sooner; longer values
@@ -332,23 +332,24 @@ type Config struct {
 // flag overrides are present.
 func Defaults() Config {
 	return Config{
-		HTTPAddr:                  ":8080",
-		HTTPSAddr:                 "",
-		MetricsAddr:               ":9090",
-		ProbeAddr:                 ":8081",
-		MTLSMode:                  MTLSOff,
-		ClusterDomain:             "cluster.local",
-		ProxyTimeout:              180 * time.Second,
-		ResponseHeaderTimeout:     30 * time.Second,
-		ShutdownTimeout:           30 * time.Second,
-		UpstreamMaxRetries:        3,
-		UpstreamRetryInitialDelay: 200 * time.Millisecond,
-		UpstreamRetryMaxDelay:     800 * time.Millisecond,
-		AccessLog:                 true,
-		AuthzMode:                 AuthzAllowAll,
-		AuthzTokenReviewTTL:       30 * time.Second,
-		AuthzTokenReviewCacheSize: 2048,
-		AuthzCookieSameSite:       CookieSameSiteLax,
+		HTTPAddr:                     ":8080",
+		HTTPSAddr:                    "",
+		MetricsAddr:                  ":9090",
+		ProbeAddr:                    ":8081",
+		MTLSMode:                     MTLSOff,
+		ClusterDomain:                "cluster.local",
+		ProxyTimeout:                 180 * time.Second,
+		ResponseHeaderTimeout:        30 * time.Second,
+		ShutdownTimeout:              30 * time.Second,
+		UpstreamMaxRetries:           3,
+		UpstreamRetryInitialDelay:    200 * time.Millisecond,
+		UpstreamRetryMaxDelay:        800 * time.Millisecond,
+		AccessLog:                    true,
+		AuthzMode:                    AuthzTokenReview,
+		AuthzTokenReviewTTL:          30 * time.Second,
+		AuthzTokenReviewCacheSize:    2048,
+		AuthzTokenReviewRequireToken: true,
+		AuthzCookieSameSite:          CookieSameSiteLax,
 	}
 }
 

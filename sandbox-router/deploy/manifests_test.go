@@ -204,8 +204,8 @@ func TestDeploymentUsesBoundedExplicitKubernetesAPIToken(t *testing.T) {
 func TestCoreDeploymentArgsAreAValidRouterConfiguration(t *testing.T) {
 	deployment := readManifest[appsv1.Deployment](t, "deployment.yaml")
 	cfg := routerConfig(t, routerContainer(t, deployment).Args)
-	if cfg.AuthzMode != config.AuthzAllowAll || !cfg.CacheEnabled {
-		t.Fatalf("core install must keep allow-all with the Pod cache: mode=%q cache=%v", cfg.AuthzMode, cfg.CacheEnabled)
+	if cfg.AuthzMode != config.AuthzTokenReview || !cfg.CacheEnabled {
+		t.Fatalf("core install must use tokenreview with the Pod cache: mode=%q cache=%v", cfg.AuthzMode, cfg.CacheEnabled)
 	}
 }
 
