@@ -545,6 +545,7 @@ func TestValidate(t *testing.T) {
 		{
 			name: "cookie name with allow-all authz mode",
 			mut: func(c *Config) {
+				c.AuthzMode = AuthzAllowAll
 				c.PathRoutingPrefix = "/router"
 				c.AuthzCookieName = "sid"
 			},
