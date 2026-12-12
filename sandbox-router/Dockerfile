@@ -36,7 +36,7 @@ RUN CGO_ENABLED=1 GOOS=linux GOARCH=${TARGETARCH} go build \
     -o /tmp/sandbox-router ./sandbox-router/cmd
 
 # Final image: distroless static so we ship only the binary plus minimal runtime.
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9-1796135620
+FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9-1796914298
 
 LABEL name="agent-sandbox/agent-sandbox-router"
 LABEL com.redhat.component="agent-sandbox-router-container"
