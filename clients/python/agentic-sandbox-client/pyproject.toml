@@ -70,7 +70,7 @@ test = [
     "pytest-asyncio",
     "httpx",
     "certifi",
-    "kubernetes_asyncio<37.0.0",
+    "kubernetes_asyncio<37.3.1",
     "mypy~=1.14",
     # Exercise real gRPC channels and authentication interceptors in unit tests.
     "grpcio>=1.83.0",
