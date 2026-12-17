@@ -17,6 +17,7 @@ package tlsutil
 import (
 	"context"
 	"crypto/tls"
+	"slices"
 	"testing"
 
 	"github.com/go-logr/logr"
@@ -71,5 +72,91 @@ func TestFetchOpenShiftTLSProfileMissingAPIServer(t *testing.T) {
 
 	if _, err := fetchOpenShiftTLSProfile(context.Background(), cl, logr.Discard()); err == nil {
 		t.Fatal("expected an error when the APIServer CR is absent")
+	}
+}
+
+// TestFetchOpenShiftTLSProfileGroups covers the TLS profile groups ->
+// tls.Config.CurvePreferences path, which the MinVersion-only assertion above
+// does not exercise. Both the controller and the sandbox-router apply the
+// profile through this same TLSOpt.
+func TestFetchOpenShiftTLSProfileGroups(t *testing.T) {
+	tests := []struct {
+		name       string
+		profile    *configv1.TLSSecurityProfile
+		wantCurves []tls.CurveID
+		wantNil    bool
+	}{
+		{
+			name: "custom groups map to curve preferences",
+			profile: &configv1.TLSSecurityProfile{
+				Type: configv1.TLSProfileCustomType,
+				Custom: &configv1.CustomTLSProfile{
+					TLSProfileSpec: configv1.TLSProfileSpec{
+						Groups:        []configv1.TLSGroup{configv1.TLSGroupSecP256r1, configv1.TLSGroupSecP384r1},
+						MinTLSVersion: configv1.VersionTLS12,
+					},
+				},
+			},
+			wantCurves: []tls.CurveID{tls.CurveP256, tls.CurveP384},
+		},
+		{
+			name: "omitted groups keep go defaults",
+			profile: &configv1.TLSSecurityProfile{
+				Type: configv1.TLSProfileCustomType,
+				Custom: &configv1.CustomTLSProfile{
+					TLSProfileSpec: configv1.TLSProfileSpec{
+						MinTLSVersion: configv1.VersionTLS12,
+					},
+				},
+			},
+			// An omitted groups list must not filter Go's defaults, which
+			// include the post-quantum hybrid groups.
+			wantNil: true,
+		},
+		{
+			name:    "default profile is pqc capable",
+			profile: nil,
+			// A nil profile resolves to the Intermediate profile, whose
+			// groups list starts with the X25519MLKEM768 hybrid.
+			wantCurves: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256, tls.CurveP384},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s := runtime.NewScheme()
+			if err := configv1.Install(s); err != nil {
+				t.Fatalf("install config scheme: %v", err)
+			}
+			apiServer := &configv1.APIServer{
+				ObjectMeta: metav1.ObjectMeta{Name: "cluster"},
+				Spec:       configv1.APIServerSpec{TLSSecurityProfile: tt.profile},
+			}
+			cl := fake.NewClientBuilder().WithScheme(s).WithObjects(apiServer).Build()
+
+			state, err := fetchOpenShiftTLSProfile(context.Background(), cl, logr.Discard())
+			if err != nil {
+				t.Fatalf("fetchOpenShiftTLSProfile: %v", err)
+			}
+			if state.TLSOpt == nil {
+				t.Fatal("TLSOpt is nil")
+			}
+
+			tc := &tls.Config{}
+			state.TLSOpt(tc)
+
+			if tt.wantNil {
+				if tc.CurvePreferences != nil {
+					t.Errorf("CurvePreferences: got %v, want nil so Go defaults remain in effect", tc.CurvePreferences)
+				}
+				return
+			}
+			if !slices.Equal(tc.CurvePreferences, tt.wantCurves) {
+				t.Errorf("CurvePreferences: got %v, want %v", tc.CurvePreferences, tt.wantCurves)
+			}
+			if tt.name == "default profile is pqc capable" && !slices.Contains(tc.CurvePreferences, tls.X25519MLKEM768) {
+				t.Errorf("CurvePreferences: got %v, want it to contain the post-quantum hybrid %v", tc.CurvePreferences, tls.X25519MLKEM768)
+			}
+		})
 	}
 }
