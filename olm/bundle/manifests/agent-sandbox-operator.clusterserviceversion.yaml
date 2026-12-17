@@ -76,7 +76,7 @@ metadata:
       ]
     capabilities: Basic Install
     categories: AI/Machine Learning
-    containerImage: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:d244dcf2fd7b5ebfca4c9819f081f111d59ebfd2ffc493b95663c4df62216acf
+    containerImage: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:7be0e1b43b8dd125cdb1e69ff4ae13e0be697028989344838c0428b5b634bed7
     createdAt: "2026-11-02T12:30:38Z"
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "false"
@@ -348,7 +348,7 @@ spec:
                 - --metrics-secure-serving
                 - --metrics-bind-address=:8443
                 - --metrics-cert-dir=/etc/metrics-certs
-                image: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:d244dcf2fd7b5ebfca4c9819f081f111d59ebfd2ffc493b95663c4df62216acf
+                image: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:7be0e1b43b8dd125cdb1e69ff4ae13e0be697028989344838c0428b5b634bed7
                 name: agent-sandbox-controller
                 ports:
                 - containerPort: 8443
