@@ -76,8 +76,8 @@ metadata:
       ]
     capabilities: Basic Install
     categories: AI/Machine Learning
-    containerImage: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:d244dcf2fd7b5ebfca4c9819f081f111d59ebfd2ffc493b95663c4df62216acf
-    createdAt: "2026-11-02T12:30:38Z"
+    containerImage: registry.k8s.io/agent-sandbox/agent-sandbox-controller:v1.0.0
+    createdAt: "2026-12-18T21:56:50Z"
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "false"
     features.operators.openshift.io/proxy-aware: "false"
@@ -308,24 +308,6 @@ spec:
           - list
           - watch
         serviceAccountName: agent-sandbox-controller
-      - rules:
-        - apiGroups:
-          - config.openshift.io
-          resources:
-          - apiservers
-          verbs:
-          - get
-          - list
-          - watch
-        - apiGroups:
-          - ""
-          resources:
-          - pods
-          verbs:
-          - get
-          - list
-          - watch
-        serviceAccountName: sandbox-router
       deployments:
       - label:
           app: agent-sandbox-controller
@@ -348,7 +330,7 @@ spec:
                 - --metrics-secure-serving
                 - --metrics-bind-address=:8443
                 - --metrics-cert-dir=/etc/metrics-certs
-                image: registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:d244dcf2fd7b5ebfca4c9819f081f111d59ebfd2ffc493b95663c4df62216acf
+                image: registry.k8s.io/agent-sandbox/agent-sandbox-controller:v1.0.0
                 name: agent-sandbox-controller
                 ports:
                 - containerPort: 8443
@@ -374,138 +356,6 @@ spec:
               - name: metrics-certs
                 secret:
                   secretName: agent-sandbox-metrics-tls
-      - label:
-          app: sandbox-router
-          app.kubernetes.io/component: sandbox-router
-          app.kubernetes.io/name: sandbox-router
-        name: sandbox-router
-        spec:
-          replicas: 2
-          selector:
-            matchLabels:
-              app.kubernetes.io/component: sandbox-router
-              app.kubernetes.io/name: sandbox-router
-          strategy: {}
-          template:
-            metadata:
-              annotations:
-                prometheus.io/path: /metrics
-                prometheus.io/port: "9090"
-                prometheus.io/scrape: "true"
-              labels:
-                app: sandbox-router
-                app.kubernetes.io/component: sandbox-router
-                app.kubernetes.io/name: sandbox-router
-            spec:
-              automountServiceAccountToken: false
-              containers:
-              - args:
-                - --config=/etc/sandbox-router/config.yaml
-                - --http-bind-address=
-                - --https-bind-address=:8443
-                - --tls-cert-file=/etc/tls/tls.crt
-                - --tls-key-file=/etc/tls/tls.key
-                - --metrics-secure-serving
-                - --metrics-bind-address=:9090
-                - --health-probe-bind-address=:8081
-                - --cluster-domain=cluster.local
-                - --proxy-timeout=180s
-                - --upstream-max-retries=3
-                - --cache-enabled=true
-                image: registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:7cda579ee673471abc8c2719783a7f2497a006172b77f6ecf74b44cf9788ad71
-                imagePullPolicy: IfNotPresent
-                livenessProbe:
-                  failureThreshold: 3
-                  httpGet:
-                    path: /healthz
-                    port: healthz
-                  initialDelaySeconds: 5
-                  periodSeconds: 10
-                name: sandbox-router
-                ports:
-                - containerPort: 8443
-                  name: proxy-tls
-                  protocol: TCP
-                - containerPort: 9090
-                  name: metrics
-                  protocol: TCP
-                - containerPort: 8081
-                  name: healthz
-                  protocol: TCP
-                readinessProbe:
-                  failureThreshold: 2
-                  httpGet:
-                    path: /readyz
-                    port: healthz
-                  initialDelaySeconds: 1
-                  periodSeconds: 5
-                resources:
-                  limits:
-                    cpu: "2"
-                    memory: 1Gi
-                  requests:
-                    cpu: 250m
-                    memory: 256Mi
-                securityContext:
-                  allowPrivilegeEscalation: false
-                  capabilities:
-                    drop:
-                    - ALL
-                  readOnlyRootFilesystem: true
-                  runAsNonRoot: true
-                  seccompProfile:
-                    type: RuntimeDefault
-                volumeMounts:
-                - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
-                  name: kubernetes-api-access
-                  readOnly: true
-                - mountPath: /etc/sandbox-router
-                  name: router-config
-                  readOnly: true
-                - mountPath: /etc/tls
-                  name: tls-certs
-                  readOnly: true
-              serviceAccountName: sandbox-router
-              terminationGracePeriodSeconds: 45
-              topologySpreadConstraints:
-              - labelSelector:
-                  matchLabels:
-                    app.kubernetes.io/name: sandbox-router
-                maxSkew: 1
-                topologyKey: topology.kubernetes.io/zone
-                whenUnsatisfiable: ScheduleAnyway
-              - labelSelector:
-                  matchLabels:
-                    app.kubernetes.io/name: sandbox-router
-                maxSkew: 1
-                topologyKey: kubernetes.io/hostname
-                whenUnsatisfiable: ScheduleAnyway
-              volumes:
-              - name: kubernetes-api-access
-                projected:
-                  defaultMode: 292
-                  sources:
-                  - serviceAccountToken:
-                      expirationSeconds: 3600
-                      path: token
-                  - configMap:
-                      items:
-                      - key: ca.crt
-                        path: ca.crt
-                      name: kube-root-ca.crt
-                  - downwardAPI:
-                      items:
-                      - fieldRef:
-                          apiVersion: v1
-                          fieldPath: metadata.namespace
-                        path: namespace
-              - configMap:
-                  name: sandbox-router-config
-                  optional: true
-                name: router-config
-              - name: tls-certs
-                secret:
-                  secretName: sandbox-router-tls
     strategy: deployment
   installModes:
   - supported: false
