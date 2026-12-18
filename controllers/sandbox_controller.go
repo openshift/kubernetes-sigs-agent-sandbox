@@ -25,6 +25,7 @@ import (
 	"sync"
 	"time"
 
+	admissionregv1 "k8s.io/api/admissionregistration/v1"
 	corev1 "k8s.io/api/core/v1"
 	apiequality "k8s.io/apimachinery/pkg/api/equality"
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
@@ -230,6 +231,7 @@ var (
 func init() {
 	utilruntime.Must(clientgoscheme.AddToScheme(Scheme))
 	utilruntime.Must(sandboxv1beta1.AddToScheme(Scheme))
+	utilruntime.Must(admissionregv1.AddToScheme(Scheme))
 }
 
 // lifecycleTimeEntry stores a controller-observed lifecycle start timestamp and

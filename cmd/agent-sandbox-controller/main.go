@@ -648,6 +648,18 @@ func main() {
 
 	}
 
+	// The admission policy restricts Sandbox and SandboxTemplate writes to the
+	// operator's controller SA, cluster-admin, and metadata-only updates. On
+	// non-OCP clusters the VAPReconciler detects the absence of the
+	// ClusterVersion CRD and becomes a no-op.
+	if err = (&controllers.VAPReconciler{
+		Client: mgr.GetClient(),
+		Scheme: mgr.GetScheme(),
+	}).SetupWithManager(mgr); err != nil {
+		setupLog.Error(err, "unable to create controller", "controller", "VAP")
+		os.Exit(1)
+	}
+
 	//+kubebuilder:scaffold:builder
 
 	if err := mgr.AddHealthzCheck("healthz", healthz.Ping); err != nil {
