@@ -187,3 +187,4 @@ spec:
     name: Red Hat
     url: https://github.com/openshift/kubernetes-sigs-agent-sandbox/
   version: 0.0.0
+  replaces: agent-sandbox-operator.v1.0.0
