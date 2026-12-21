@@ -26,6 +26,11 @@
         {
             "name": "agent-sandbox-operator.v1.0.0",
             "skipRange": "<1.0.0"
+        },
+        {
+            "name": "agent-sandbox-operator.v1.0.1",
+            "replaces": "agent-sandbox-operator.v1.0.0",
+            "skipRange": "<1.0.0"
         }
     ]
 }
@@ -355,6 +360,167 @@
         {
             "name": "",
             "image": "registry.redhat.io/agent-sandbox/agent-sandbox-router@sha256:7cda579ee673471abc8c2719783a7f2497a006172b77f6ecf74b44cf9788ad71"
+        }
+    ]
+}
+{
+    "schema": "olm.bundle",
+    "name": "agent-sandbox-operator.v1.0.1",
+    "package": "agent-sandbox-operator",
+    "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:deae5eef5ce920de1f572c0fd0723ed38e696922cbeb7126ce9eef59782b670f",
+    "properties": [
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "agents.x-k8s.io",
+                "kind": "Sandbox",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "extensions.agents.x-k8s.io",
+                "kind": "SandboxClaim",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "extensions.agents.x-k8s.io",
+                "kind": "SandboxTemplate",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.gvk",
+            "value": {
+                "group": "extensions.agents.x-k8s.io",
+                "kind": "SandboxWarmPool",
+                "version": "v1beta1"
+            }
+        },
+        {
+            "type": "olm.package",
+            "value": {
+                "packageName": "agent-sandbox-operator",
+                "version": "1.0.1"
+            }
+        },
+        {
+            "type": "olm.csv.metadata",
+            "value": {
+                "annotations": {
+                    "alm-examples": "[\n  {\n    \"apiVersion\": \"agents.x-k8s.io/v1beta1\",\n    \"kind\": \"Sandbox\",\n    \"metadata\": {\n      \"name\": \"hello-world\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"podTemplate\": {\n        \"spec\": {\n          \"containers\": [\n            {\n              \"image\": \"busybox:1.37.0\",\n              \"name\": \"my-container\"\n            }\n          ],\n          \"restartPolicy\": \"Never\"\n        }\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxClaim\",\n    \"metadata\": {\n      \"name\": \"example-claim\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"warmPoolRef\": {\n        \"name\": \"example-warmpool\"\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxTemplate\",\n    \"metadata\": {\n      \"name\": \"example-template\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"podTemplate\": {\n        \"spec\": {\n          \"containers\": [\n            {\n              \"image\": \"busybox:1.37.0\",\n              \"name\": \"my-container\"\n            }\n          ],\n          \"restartPolicy\": \"Never\"\n        }\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"extensions.agents.x-k8s.io/v1beta1\",\n    \"kind\": \"SandboxWarmPool\",\n    \"metadata\": {\n      \"name\": \"example-warmpool\",\n      \"namespace\": \"default\"\n    },\n    \"spec\": {\n      \"replicas\": 1,\n      \"sandboxTemplateRef\": {\n        \"name\": \"example-template\"\n      }\n    }\n  }\n]",
+                    "capabilities": "Basic Install",
+                    "categories": "AI/Machine Learning",
+                    "containerImage": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:93d4b8f816f21c7b553e3318c575688ebb9fff6ea808205b20b097044005ef4d",
+                    "createdAt": "2026-11-02T12:30:38Z",
+                    "features.operators.openshift.io/disconnected": "true",
+                    "features.operators.openshift.io/fips-compliant": "false",
+                    "features.operators.openshift.io/proxy-aware": "false",
+                    "features.operators.openshift.io/tls-profiles": "true",
+                    "features.operators.openshift.io/token-auth-aws": "false",
+                    "features.operators.openshift.io/token-auth-azure": "false",
+                    "features.operators.openshift.io/token-auth-gcp": "false",
+                    "operatorframework.io/suggested-namespace": "agent-sandbox-system",
+                    "operators.openshift.io/valid-subscription": "[\"OpenShift Container Platform\", \"OpenShift Platform Plus\"]",
+                    "operators.operatorframework.io/builder": "operator-sdk-v1.42.2",
+                    "operators.operatorframework.io/project_layout": "go.kubebuilder.io/v4",
+                    "repository": "https://github.com/openshift/kubernetes-sigs-agent-sandbox/",
+                    "support": "Agent Sandbox Community"
+                },
+                "apiServiceDefinitions": {},
+                "crdDescriptions": {
+                    "owned": [
+                        {
+                            "name": "sandboxclaims.extensions.agents.x-k8s.io",
+                            "version": "v1beta1",
+                            "kind": "SandboxClaim",
+                            "displayName": "Sandbox Claim",
+                            "description": "SandboxClaim requests a Sandbox from a warm pool for use by an AI agent."
+                        },
+                        {
+                            "name": "sandboxes.agents.x-k8s.io",
+                            "version": "v1beta1",
+                            "kind": "Sandbox",
+                            "displayName": "Sandbox",
+                            "description": "Sandbox provides an isolated, stateful runtime environment for AI agent workloads."
+                        },
+                        {
+                            "name": "sandboxtemplates.extensions.agents.x-k8s.io",
+                            "version": "v1beta1",
+                            "kind": "SandboxTemplate",
+                            "displayName": "Sandbox Template",
+                            "description": "SandboxTemplate defines a reusable specification for creating Sandboxes."
+                        },
+                        {
+                            "name": "sandboxwarmpools.extensions.agents.x-k8s.io",
+                            "version": "v1beta1",
+                            "kind": "SandboxWarmPool",
+                            "displayName": "Sandbox Warm Pool",
+                            "description": "SandboxWarmPool maintains a pool of pre-provisioned Sandboxes for fast allocation."
+                        }
+                    ]
+                },
+                "description": "## About\n\nAgent Sandbox provides a `Sandbox` Custom Resource Definition (CRD) and controller\nfor Kubernetes, developed under [SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps).\nIt offers a declarative, standardized API for managing isolated, stateful, singleton\nworkloads, ideal for use cases like AI agent runtimes.\n\nFor more information, visit the [project website](https://agent-sandbox.sigs.k8s.io/)\nand the [documentation](https://agent-sandbox.sigs.k8s.io/docs/).\n\n## Features and Capabilities\n\n**Core: Sandbox CRD**\n* **Stable Identity:** Each Sandbox has a stable hostname and network identity.\n* **Persistent Storage:** Sandboxes can be configured with persistent storage that survives restarts.\n* **Lifecycle Management:** The controller manages pod lifecycle, including creation, scheduled deletion, pausing and resuming.\n\n**Extensions:**\n* **SandboxTemplate:** Define reusable templates for creating Sandboxes.\n* **SandboxClaim:** Request Sandboxes from a SandboxWarmPool, abstracting away configuration details.\n* **SandboxWarmPool:** Manage a pool of pre-warmed Sandboxes for fast allocation.\n\n## Configuration\n\nBecause the OLM ClusterServiceVersion owns the controller Deployment,\nediting its args directly is impractical. Instead, create an\n`agent-sandbox-config` ConfigMap in the controller namespace to override\ntunable flags (concurrency, API QPS/burst, etc.) without\ntouching the CSV. See\n[docs/configuration.md](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/configuration.md)\nfor the full list of tunable keys and precedence rules.\n",
+                "displayName": "Red Hat build of Agent Sandbox",
+                "installModes": [
+                    {
+                        "type": "OwnNamespace",
+                        "supported": false
+                    },
+                    {
+                        "type": "SingleNamespace",
+                        "supported": false
+                    },
+                    {
+                        "type": "MultiNamespace",
+                        "supported": false
+                    },
+                    {
+                        "type": "AllNamespaces",
+                        "supported": true
+                    }
+                ],
+                "keywords": [
+                    "agent",
+                    "sandbox",
+                    "kubernetes"
+                ],
+                "labels": {
+                    "operatorframework.io/arch.amd64": "supported",
+                    "operatorframework.io/os.linux": "supported"
+                },
+                "links": [
+                    {
+                        "name": "Agent Sandbox",
+                        "url": "https://agent-sandbox.sigs.k8s.io/"
+                    }
+                ],
+                "maintainers": [
+                    {
+                        "name": "Emanuele Giuseppe Esposito",
+                        "email": "eesposit@redhat.com"
+                    }
+                ],
+                "maturity": "alpha",
+                "provider": {
+                    "name": "Red Hat",
+                    "url": "https://github.com/openshift/kubernetes-sigs-agent-sandbox/"
+                }
+            }
+        }
+    ],
+    "relatedImages": [
+        {
+            "name": "",
+            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:deae5eef5ce920de1f572c0fd0723ed38e696922cbeb7126ce9eef59782b670f"
+        },
+        {
+            "name": "",
+            "image": "registry.redhat.io/agent-sandbox/agent-sandbox-rhel9-operator@sha256:93d4b8f816f21c7b553e3318c575688ebb9fff6ea808205b20b097044005ef4d"
         }
     ]
 }
