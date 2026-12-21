@@ -1,6 +1,13 @@
 # RBAC for reading the OpenShift APIServer CR to fetch the cluster TLS
 # profile. Only needed on OpenShift; on vanilla Kubernetes the controller
 # gracefully falls back to Go defaults when the CRD is absent.
+#
+# The binding lists only the controller SA: OLM materializes this grant
+# from the CSV clusterPermissions, so the bundle ships no standalone
+# binding. The sandbox-router also reads the APIServer CR, but it is no
+# longer part of the OLM bundle; a manually deployed router on OpenShift
+# needs its own grant on apiservers.config.openshift.io (it falls back to
+# Go TLS defaults without one).
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -22,9 +29,6 @@ metadata:
 subjects:
 - kind: ServiceAccount
   name: agent-sandbox-controller
-  namespace: agent-sandbox-system
-- kind: ServiceAccount
-  name: sandbox-router
   namespace: agent-sandbox-system
 roleRef:
   kind: ClusterRole
