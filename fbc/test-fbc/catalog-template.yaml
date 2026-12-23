@@ -12,6 +12,6 @@ entries:
     name: stable
     package: agent-sandbox-operator
     schema: olm.channel
-  - image: registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:deae5eef5ce920de1f572c0fd0723ed38e696922cbeb7126ce9eef59782b670f
+  - image: registry.redhat.io/agent-sandbox/agent-sandbox-operator-bundle@sha256:f56b027f11705326d5c6815ac474d7130171b92c6b3a0e8422fd065eaef441d3
     schema: olm.bundle
 schema: olm.template.basic
